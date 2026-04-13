@@ -1,0 +1,28 @@
+# Quantum Machine Learning Framework
+# QGAN-LLM for Financial Cybersecurity
+# Python >= 3.9
+
+# Core Quantum Computing
+pennylane>=0.30.0
+pennylane-qiskit>=0.30.0
+qiskit>=1.0.0
+qiskit-aer>=0.13.0
+
+# Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Utilities
+pyyaml>=6.0
+tqdm>=4.65.0
+joblib>=1.2.0

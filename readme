@@ -1,0 +1,139 @@
+The following directory structure organizes all quantum computing components of the QGAN-LLM framework for EUR/USD forecasting and financial cybersecurity. This structure follows best practices for quantum software engineering, ensuring reproducibility, modularity, and scalability.
+
+# Create directory structure
+mkdir -p quantum/{config,src/{circuits,encoding,noise,qgan},scripts,results}
+cd quantum
+
+# Create all Python files as listed above
+
+text
+quantum/
+├── README.md                           # Overview of quantum components
+├── requirements.txt                    # Quantum-specific dependencies
+├── config/
+│   ├── __init__.py
+│   ├── quantum_config.yaml             # Master configuration file
+│   ├── circuit_configs/
+│   │   ├── circuit_a.yaml              # Moderate entanglement (baseline)
+│   │   ├── circuit_b.yaml              # High entanglement (experimental)
+│   │   └── circuit_qaoa.yaml           # QAOA configuration
+│   └── hardware_configs/
+│       ├── simulator_local.yaml        # Local PennyLane simulator
+│       ├── simulator_ibm.yaml          # IBM Qiskit Aer simulator
+│       └── hardware_ibm.yaml           # IBM Quantum hardware (real device)
+│
+├── src/
+│   ├── __init__.py
+│   ├── encoding/
+│   │   ├── __init__.py
+│   │   ├── angle_encoding.py           # Angle encoding for financial features
+│   │   ├── amplitude_encoding.py       # Amplitude encoding for feature vectors
+│   │   ├── phase_encoding.py           # Phase encoding for temporal patterns
+│   │   └── hybrid_encoding.py          # Combined encoding strategies
+│   │
+│   ├── circuits/
+│   │   ├── __init__.py
+│   │   ├── base_circuit.py             # Abstract base class for all circuits
+│   │   ├── circuit_a.py                # Moderate entanglement (Circuit A)
+│   │   ├── circuit_b.py                # High entanglement (Circuit B)
+│   │   ├── circuit_qaoa.py             # QAOA circuit for optimization
+│   │   ├── circuit_qsvm.py             # Quantum Support Vector Machine
+│   │   └── circuit_qlstm.py            # Quantum Long Short-Term Memory
+│   │
+│   ├── ansatz/
+│   │   ├── __init__.py
+│   │   ├── hardware_efficient.py       # Hardware-efficient ansatz
+│   │   ├── problem_inspired.py         # Problem-inspired ansatz (financial)
+│   │   ├── entanglement_patterns.py    # Entanglement topology definitions
+│   │   └── layer_structures.py         # Configurable layer architectures
+│   │
+│   ├── noise/
+│   │   ├── __init__.py
+│   │   ├── depolarizing.py             # Depolarizing noise injection
+│   │   ├── amplitude_damping.py        # Amplitude damping (T1 relaxation)
+│   │   ├── phase_damping.py            # Phase damping (T2 dephasing)
+│   │   ├── shot_noise.py               # Finite sampling noise
+│   │   └── noise_scheduler.py          # Adaptive noise scheduling
+│   │
+│   ├── tomography/
+│   │   ├── __init__.py
+│   │   ├── vqc_tomography.py           # VQC-based state tomography
+│   │   ├── compressed_sensing.py       # Compressed sensing tomography
+│   │   ├── bayesian_tomography.py      # Bayesian inference tomography
+│   │   ├── implicit_phase.py           # Implicit-phase decomposition
+│   │   └── qpca.py                     # Quantum Principal Component Analysis
+│   │
+│   ├── qgan/
+│   │   ├── __init__.py
+│   │   ├── quantum_generator.py        # Quantum generator (VQC)
+│   │   ├── quantum_discriminator.py    # Quantum discriminator (optional)
+│   │   ├── hybrid_qgan.py              # Hybrid QGAN (quantum gen + classical disc)
+│   │   └── training_loop.py            # Adversarial training implementation
+│   │
+│   ├── qaoa/
+│   │   ├── __init__.py
+│   │   ├── cost_hamiltonian.py         # Cost Hamiltonian definitions
+│   │   ├── mixer_hamiltonian.py        # Mixer Hamiltonian definitions
+│   │   ├── qaoa_optimizer.py           # QAOA optimization loop
+│   │   └── warm_start.py               # Warm-start from QGAN distribution
+│   │
+│   ├── qgnn/
+│   │   ├── __init__.py
+│   │   ├── graph_encoder.py            # Graph-to-quantum encoding
+│   │   ├── quantum_graph_conv.py       # Quantum graph convolution
+│   │   ├── qgnn_layers.py              # Stackable QGNN layers
+│   │   └── fraud_detection.py          # Fraud ring detection
+│   │
+│   └── utils/
+│       ├── __init__.py
+│       ├── gradient_monitor.py         # Gradient variance tracking (barren plateau detection)
+│       ├── fidelity_metrics.py         # State fidelity calculations
+│       ├── entanglement_metrics.py     # Entanglement entropy, negativity, concurrence
+│       ├── circuit_compiler.py         # Circuit transpilation for hardware
+│       ├── result_serializer.py        # JSON/YAML serialization of results
+│       └── random_seed_manager.py      # Fixed seed management for reproducibility
+│
+├── tests/
+│   ├── __init__.py
+│   ├── test_encoding.py                # Encoding layer tests
+│   ├── test_circuits.py                # Circuit construction tests
+│   ├── test_ansatz.py                  # Ansatz expressibility tests
+│   ├── test_noise.py                   # Noise injection tests
+│   ├── test_tomography.py              # Tomography reconstruction tests
+│   ├── test_qgan.py                    # QGAN training tests
+│   ├── test_qaoa.py                    # QAOA optimization tests
+│   ├── test_qgnn.py                    # QGNN fraud detection tests
+│   └── test_barren_plateaus.py         # Barren plateau detection tests
+│
+├── notebooks/
+│   ├── 01_quantum_encoding_demo.ipynb      # Encoding strategies demonstration
+│   ├── 02_circuit_comparison.ipynb         # Circuit A vs Circuit B comparison
+│   ├── 03_noise_injection_analysis.ipynb   # Noise as regularization
+│   ├── 04_tomography_reconstruction.ipynb  # State tomography examples
+│   ├── 05_qgan_training_demo.ipynb         # QGAN training walkthrough
+│   ├── 06_qaoa_optimization.ipynb          # QAOA for portfolio optimization
+│   ├── 07_qgnn_fraud_detection.ipynb       # QGNN for transaction graphs
+│   └── 08_entanglement_analysis.ipynb      # Entanglement entropy correlation
+│
+├── results/
+│   ├── circuit_comparison/              # Circuit A vs Circuit B results
+│   ├── tomography/                      # Reconstructed density matrices
+│   ├── qgan/                            # Trained QGAN parameters
+│   ├── qaoa/                            # QAOA optimization histories
+│   ├── qgnn/                            # Fraud detection results
+│   ├── entanglement/                    # Entanglement entropy measurements
+│   └── plots/                           # Generated visualizations
+│
+├── data/
+│   ├── quantum_features/                # Quantum-encoded features (saved as .npy)
+│   ├── synthetic/                       # QGAN-generated synthetic data
+│   ├── tomography/                      # Tomography measurement data
+│   └── qaoa/                            # QAOA problem instances
+│
+└── scripts/
+    ├── run_qgan_training.py             # Main QGAN training script
+    ├── run_tomography.py                # Quantum state tomography script
+    ├── run_qaoa_optimization.py         # QAOA optimization script
+    ├── run_benchmark.py                 # Benchmark against classical baselines
+    ├── run_entanglement_analysis.py     # Entanglement correlation analysis
+    └── run_hardware_test.py             # Test on real quantum hardware

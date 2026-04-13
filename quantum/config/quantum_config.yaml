@@ -1,0 +1,45 @@
+# Quantum Configuration for QGAN-LLM Framework
+# Version: 1.0
+# Date: April 2026
+
+quantum:
+  # Hardware Configuration
+  hardware:
+    backend: "default.qubit"           
+    shots: 1000                        
+    noise_model: "depolarizing"        
+    noise_strength: 0.01               
+
+  # Circuit Configuration
+  circuit:
+    type: "circuit_b"                   
+    n_qubits: 20                        
+    n_layers: 4                         
+    entanglement: "ring"                
+    encoding: "angle"                   
+
+  # QGAN Configuration
+  qgan:
+    latent_dim: 32                      
+    n_epochs: 500                       
+    batch_size: 32                      
+    learning_rate_gen: 0.001            
+    learning_rate_disc: 0.0005          
+    gradient_penalty_weight: 10.0       
+
+  # QAOA Configuration
+  qaoa:
+    n_layers: 7                         
+    optimizer: "COBYLA"                 
+    n_iterations: 100                   
+    use_warm_start: true                
+
+  # Tomography Configuration
+  tomography:
+    method: "compressed_sensing"        
+    n_bases: 60                         
+    samples_per_basis: 10000            
+    fidelity_threshold: 0.95            
+
+  # Random Seed
+  seed: 42                              

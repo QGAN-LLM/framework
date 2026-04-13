@@ -1,0 +1,48 @@
+# Quantum Configuration for QGAN-LLM Framework
+# Version: 1.0
+# Date: March 2026
+
+quantum:
+  # Hardware Configuration
+  hardware:
+    backend: "default.qubit"           # PennyLane default simulator
+    # backend: "qiskit.aer"            # IBM Qiskit Aer simulator
+    # backend: "ibmq_qasm_simulator"   # IBM Quantum simulator
+    # backend: "ibmq_manila"           # IBM Quantum real device (5 qubits)
+    shots: 1000                         # Number of measurement shots
+    noise_model: "depolarizing"         # None, depolarizing, amplitude_damping
+    noise_strength: 0.01                # Noise strength (ε)
+
+  # Circuit Configuration
+  circuit:
+    type: "circuit_b"                   # circuit_a, circuit_b, circuit_qaoa
+    n_qubits: 20                        # Number of qubits
+    n_layers: 4                         # Number of variational layers
+    entanglement: "ring"                # linear, ring, full, graph
+    encoding: "angle"                   # angle, amplitude, phase, hybrid
+
+  # QGAN Configuration
+  qgan:
+    latent_dim: 32                      # Latent vector dimension
+    n_epochs: 500                       # Training epochs
+    batch_size: 32                      # Training batch size
+    learning_rate_gen: 0.001            # Generator learning rate
+    learning_rate_disc: 0.0005          # Discriminator learning rate
+    gradient_penalty_weight: 10.0       # WGAN-GP gradient penalty
+
+  # QAOA Configuration
+  qaoa:
+    n_layers: 7                         # QAOA depth (optimal from VQR)
+    optimizer: "COBYLA"                 # COBYLA, BFGS, SPSA
+    n_iterations: 100                   # Optimization iterations
+    use_warm_start: true                # Warm-start from QGAN distribution
+
+  # Tomography Configuration
+  tomography:
+    method: "compressed_sensing"        # vqc, compressed_sensing, bayesian
+    n_bases: 60                         # Number of measurement bases
+    samples_per_basis: 10000            # Shots per basis
+    fidelity_threshold: 0.95            # Target reconstruction fidelity
+
+  # Random Seed
+  seed: 42                              # Fixed seed for reproducibility
